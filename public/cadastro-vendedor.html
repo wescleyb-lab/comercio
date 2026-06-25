@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Vendedores</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="container">
+        <form class="formulario" action="/cadastrar-vendedor" method="POST">
+            <h1>Cadastrar Vendedores</h1>
+
+            <label for="id_vendedor">Id do vendedor</label>
+            <input type="number" id="id_vendedor" name="id_vendedor" required>
+
+            <label for="nome_vendedor">Nome do vendedor</label>
+            <input type="number" id="nome_vendedor" name="nome_vendedor" required>
+
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" name="cpf" required>
+
+            <label for="email">Email</label>
+            <input type="text" id="email" name="email" required>
+
+            <label for="telefone">Telefone</label>
+            <input type="text" id="telefone" name="telefone" required>
+
+            <label for="matricula">Matrícula</label>
+            <input type="text" id="matricula" name="matricula" required>
+
+            <label for="setor">Setor</label>
+            <input type="text" id="setor" name="setor" required>
+
+            <label for="comissao">Comissão</label>
+            <input type="number" id="comissao" name="comissao" required>
+
+            <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+            <label for="salario_total" style="font-weight: bold; color: #2c3e50;">Salário Bruto Total (R$)</label>
+            <input type="number" id="salario_total" name="salario
+            " step="0.01" readonly style="background-color: #eee; font-weight: bold;">
+
+            <button type="submit" style="margin-top: 15px;">Salvar Folha de Pagamento</button>
+        </form>
+    </main>
+
+    <script>
+        // Seleção dos elementos do formulário
+        const inputHoras = document.getElementById('horas_trabalhadas');
+        const inputValorHora = document.getElementById('valor_hora');
+        const inputSalarioTotal = document.getElementById('salario_total');
+
+        // Função que realiza a conta matemática
+        function calcularSalario() {
+            const horas = parseFloat(inputHoras.value) || 0;
+            const valorHora = parseFloat(inputValorHora.value) || 0;
+
+
+            // Cálculo básico: (Horas * Valor da Hora) + Bônus
+            const salarioFinal = horas * valorHora ;
+
+            // Insere o resultado no campo de leitura formatado com 2 casas decimais
+            inputSalarioTotal.value = salarioFinal.toFixed(2);
+        }
+
+        // Eventos para calcular automaticamente enquanto o usuário digita
+        inputHoras.addEventListener('input', calcularSalario);
+        inputValorHora.addEventListener('input', calcularSalario);
+
+        // Executa o cálculo inicial
+        calcularSalario();
+
+        // Alerta de sucesso caso venha da URL
+        const parametros = new URLSearchParams(window.location.search);
+        if (parametros.get("sucesso") === "true") {
+            alert("Salário calculado e salvo com sucesso!");
+        }
+    </script>
+</body>
+</html>
